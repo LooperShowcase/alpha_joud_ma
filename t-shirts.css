@@ -1,0 +1,69 @@
+#our_product {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10vh;
+}
+div {
+  background-color: rgba(238, 231, 230, 0.466);
+}
+div {
+  background-color: rgba(238, 231, 230, 0.466);
+}
+
+#our_product {
+  text-align: center;
+}
+
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.product {
+  text-align: center;
+}
+
+.product img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product h2 {
+  color: green;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+h2,
+p {
+  margin: 10px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #e0dada;
+}

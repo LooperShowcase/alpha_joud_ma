@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOAT &amp; O JOGO BONITO — Messi &amp; Neymar Jr.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              display: ["Exo", "sans-serif"],
+            },
+            colors: {
+              slate: {
+                950: "#020617",
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "pulse-glow": "pulseGlow 3s ease-in-out infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              pulseGlow: {
+                "0%, 100%": { opacity: "0.55", transform: "scale(1)" },
+                "50%": { opacity: "0.9", transform: "scale(1.04)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", "Exo", sans-serif;
+        background-color: #020617;
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-exo {
+        font-family: "Exo", "Plus Jakarta Sans", sans-serif;
+      }
+
+      /* High-energy dark mesh with pink, purple, and cyan radial glows */
+      .bg-mesh {
+        background-color: #020617;
+        background-image:
+          radial-gradient(at 12% 14%, rgba(236, 72, 153, 0.18) 0px, transparent 50%),
+          radial-gradient(at 88% 18%, rgba(139, 92, 246, 0.18) 0px, transparent 52%),
+          radial-gradient(at 52% 84%, rgba(34, 211, 238, 0.15) 0px, transparent 55%),
+          radial-gradient(at 78% 62%, rgba(251, 191, 36, 0.08) 0px, transparent 45%);
+      }
+
+      /* Glassmorphism card styling */
+      .glass-card {
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-card-bright {
+        background: rgba(15, 23, 42, 0.84);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .glow-border {
+        box-shadow:
+          0 0 0 1px rgba(236, 72, 153, 0.25),
+          0 24px 60px -15px rgba(0, 0, 0, 0.8),
+          0 0 35px -10px rgba(34, 211, 238, 0.18);
+      }
+
+      /* 3D card deck perspective helpers */
+      .deck-perspective {
+        perspective: 1400px;
+      }
+
+      .deck-card {
+        transform-style: preserve-3d;
+        transition:
+          transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.45s ease,
+          filter 0.45s ease;
+        will-change: transform, opacity;
+      }
+
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020617;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.25);
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(236, 72, 153, 0.55);
+      }
+    </style>
+  </head>
+
+  <body class="bg-mesh text-slate-100 antialiased selection:bg-pink-500 selection:text-white min-h-screen flex flex-col">
+    <!-- Ambient Decorative Glow Blobs -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-pink-500/15 blur-3xl animate-pulse-glow"></div>
+      <div class="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-purple-600/15 blur-3xl animate-pulse-glow"></div>
+      <div class="absolute -bottom-24 left-1/3 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl animate-pulse-glow"></div>
+    </div>
+
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <!-- Brand Logo -->
+        <a href="#hero" class="group flex items-center gap-3 rounded-xl p-1 transition hover:opacity-95 focus:outline-none">
+          <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 p-[1.5px] shadow-lg shadow-pink-500/20">
+            <div class="flex h-full w-full items-center justify-center rounded-[10px] bg-slate-950 font-exo text-sm font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-300 to-cyan-300">
+              10
+            </div>
+          </div>
+          <div class="leading-tight">
+            <div class="font-exo text-xs font-extrabold tracking-wide text-white sm:text-sm">
+              GOAT &amp; O JOGO BONITO
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">
+              Messi &amp; Neymar Jr.
+            </div>
+          </div>
+        </a>
+
+        <!-- Live Player Mode Switcher -->
+        <div role="group" aria-label="Player Spotlight Mode" class="flex items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/85 p-1">
+          <button
+            type="button"
+            data-spotlight="messi"
+            aria-pressed="true"
+            class="spotlight-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:px-3 sm:text-xs bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow"
+          >
+            Messi #10
+          </button>
+          <button
+            type="button"
+            data-spotlight="neymar"
+            aria-pressed="false"
+            class="spotlight-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:px-3 sm:text-xs text-slate-300 hover:bg-white/10 hover:text-cyan-300"
+          >
+            Neymar Jr. #10
+          </button>
+          <button
+            type="button"
+            data-spotlight="msn"
+            aria-pressed="false"
+            class="spotlight-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:px-3 sm:text-xs text-slate-300 hover:bg-white/10 hover:text-amber-300"
+          >
+            Dual / MSN
+          </button>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1">
+          <a href="#stats" class="rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition hover:bg-white/10 hover:text-cyan-300">
+            #stats
+          </a>
+          <a href="#moments" class="rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition hover:bg-white/10 hover:text-pink-300">
+            #moments
+          </a>
+          <a href="#trivia" class="rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 transition hover:bg-white/10 hover:text-amber-300">
+            #trivia
+          </a>
+        </nav>
+
+        <!-- Celebrate! CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="celebrate-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-lg shadow-pink-500/25 transition hover:scale-105 hover:brightness-110 active:scale-95 sm:px-4 sm:text-sm"
+          >
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            <span>Celebrate!</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle Menu"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/10 lg:hidden"
+          >
+            <i data-lucide="menu" id="mobile-menu-icon" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950/95 px-4 py-3 lg:hidden">
+        <div class="flex flex-col gap-1.5">
+          <a href="#stats" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-cyan-300">
+            #stats — Career Era &amp; Stats
+          </a>
+          <a href="#moments" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-pink-300">
+            #moments — 3D Highlight Deck
+          </a>
+          <a href="#trivia" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-amber-300">
+            #trivia — Football Trivia Arena
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="mx-auto max-w-7xl space-y-20 px-4 pt-8 pb-20 sm:px-6 sm:pt-12">
+        <!-- ================= DYNAMIC HERO SECTION ================= -->
+        <section id="hero" class="relative">
+          <div class="glass-card glow-border relative overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
+            <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gradient-to-br from-pink-500/20 via-purple-500/15 to-cyan-400/20 blur-2xl"></div>
+
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <!-- Left Column: Dynamic Badge, Headline, Bio, CTAs & KPIs -->
+              <div class="space-y-6 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span id="hero-badge-primary" class="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-500/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-widest text-pink-300">
+                    <span class="h-2 w-2 rounded-full bg-pink-400 animate-pulse"></span>
+                    ARGENTINA · #10 GOAT
+                  </span>
+                  <span id="hero-badge-secondary" class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <i data-lucide="award" class="h-3.5 w-3.5"></i>
+                    8X BALLON D'OR · WORLD CHAMPION
+                  </span>
+                </div>
+
+                <h1 id="hero-headline" class="font-exo text-4xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.04]">
+                  LIONEL MESSI
+                  <span class="block bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-300 bg-clip-text text-transparent">
+                    THE GOAT ERA
+                  </span>
+                </h1>
+
+                <p id="hero-bio" class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                  Two decades of surgical left-footed precision, record-shattering goals, and crowning glory from
+                  Barcelona and Paris to Miami and Lusail. Switch modes above to experience Neymar Jr. or the MSN Era.
+                </p>
+
+                <!-- Quick Hero CTAs -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="#stats"
+                    class="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-bold text-white border border-white/15 transition hover:bg-white/15 hover:border-cyan-400/40"
+                  >
+                    <i data-lucide="trophy" class="h-4 w-4 text-amber-400"></i>
+                    <span>Inspect #stats</span>
+                  </a>
+                  <a
+                    href="#moments"
+                    class="inline-flex items-center gap-2 rounded-2xl bg-pink-500/15 px-5 py-3 text-sm font-bold text-pink-200 border border-pink-500/30 transition hover:bg-pink-500/25"
+                  >
+                    <i data-lucide="layers" class="h-4 w-4 text-pink-400"></i>
+                    <span>Launch #moments Deck</span>
+                  </a>
+                </div>
+
+                <!-- Dynamic Stat Pills -->
+                <div id="hero-kpis" class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <!-- Right Column: Featured Highlight Card -->
+              <div class="lg:col-span-5">
+                <div class="relative mx-auto max-w-md animate-float">
+                  <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-pink-500/30 via-purple-500/25 to-cyan-400/30 blur-2xl"></div>
+                  <div class="glass-card-bright relative overflow-hidden rounded-3xl border border-white/15 p-6 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                      <span id="hero-card-tag" class="rounded-lg bg-cyan-400/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-cyan-300 border border-cyan-400/30">
+                        FEATURED SPOTLIGHT
+                      </span>
+                      <span id="hero-card-year" class="font-exo text-xs font-extrabold text-amber-300">
+                        2022 · LUSAIL
+                      </span>
+                    </div>
+
+                    <!-- Dynamic Crest / Emblem SVG -->
+                    <div class="my-5 flex flex-col items-center justify-center py-1">
+                      <svg
+                        viewBox="0 0 240 190"
+                        class="h-40 w-48 drop-shadow-[0_12px_28px_rgba(236,72,153,0.35)]"
+                        role="img"
+                        aria-label="Spotlight Emblem"
+                      >
+                        <defs>
+                          <linearGradient id="spotlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f472b6" />
+                            <stop offset="50%" stop-color="#c084fc" />
+                            <stop offset="100%" stop-color="#22d3ee" />
+                          </linearGradient>
+                          <linearGradient id="spotlightGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#fde047" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                          </linearGradient>
+                        </defs>
+                        <polygon
+                          points="120,8 214,52 214,138 120,184 26,138 26,52"
+                          fill="rgba(2, 6, 23, 0.88)"
+                          stroke="url(#spotlightGrad)"
+                          stroke-width="3.5"
+                        />
+                        <circle
+                          cx="120"
+                          cy="96"
+                          r="56"
+                          fill="none"
+                          stroke="url(#spotlightGold)"
+                          stroke-width="1.5"
+                          stroke-dasharray="6 5"
+                          opacity="0.75"
+                        />
+                        <text
+                          id="hero-emblem-code"
+                          x="120"
+                          y="112"
+                          text-anchor="middle"
+                          font-family="Exo, sans-serif"
+                          font-size="64"
+                          font-weight="900"
+                          fill="url(#spotlightGrad)"
+                          letter-spacing="-2"
+                        >
+                          10
+                        </text>
+                        <text
+                          id="hero-emblem-sub"
+                          x="120"
+                          y="138"
+                          text-anchor="middle"
+                          font-family="Plus Jakarta Sans, sans-serif"
+                          font-size="10"
+                          font-weight="800"
+                          fill="#cbd5e1"
+                          letter-spacing="3.5"
+                        >
+                          LA PULGA · GOAT
+                        </text>
+                      </svg>
+                    </div>
+
+                    <div class="space-y-2.5 rounded-2xl border border-white/10 bg-slate-950/65 p-4">
+                      <div id="hero-card-title" class="font-exo text-base font-extrabold text-white">
+                        World Cup Glory at Lusail
+                      </div>
+                      <p id="hero-card-copy" class="text-xs leading-relaxed text-slate-300">
+                        Two final goals, seven tournament strikes, and the Golden Ball to complete football's ultimate collection.
+                      </p>
+                      <div class="flex items-center justify-between border-t border-white/10 pt-2.5 text-xs">
+                        <span id="hero-card-meta-label" class="font-semibold text-slate-400">SIGNATURE TRAIT</span>
+                        <span id="hero-card-meta-val" class="font-bold text-cyan-300">Vision &amp; Left Foot</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CAREER ERA & STATS SECTION (#stats) ================= -->
+        <section id="stats" class="space-y-8">
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+                #stats · Career Ledger
+              </span>
+              <h2 class="font-exo text-3xl font-black tracking-tight text-white sm:text-4xl">
+                Career Era &amp; <span class="bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-400 bg-clip-text text-transparent">Stats Matrix</span>
+              </h2>
+              <p class="max-w-2xl text-sm text-slate-400 sm:text-base">
+                Compare Lionel Messi and Neymar Jr., then filter chapters to inspect goals, assists, and major honors.
+              </p>
+            </div>
+
+            <!-- Player Selector Tabs (Messi vs Neymar Jr.) -->
+            <div role="tablist" aria-label="Select Player for Career Stats" class="flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-slate-950/75 p-1.5">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-stats-player="messi"
+                class="stats-player-tab inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/25"
+              >
+                <i data-lucide="crown" class="h-4 w-4"></i>
+                <span>Lionel Messi</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-stats-player="neymar"
+                class="stats-player-tab inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm text-slate-300 hover:bg-white/10 hover:text-cyan-300"
+              >
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                <span>Neymar Jr.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Era Filter Buttons -->
+          <div id="era-filter-bar" class="flex flex-wrap items-center gap-2" aria-label="Era Chapters">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Animated Stats Cards (Goals, Assists, Major Honors, Signature Metric) -->
+          <div id="era-stats-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Era Chapter Highlight & Milestones -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <h3 id="era-chapter-title" class="font-exo text-xl font-extrabold text-white sm:text-2xl">
+                  Chapter Milestones
+                </h3>
+                <p id="era-chapter-subtitle" class="text-xs text-slate-400 sm:text-sm">
+                  Key trophies and career highlights from this chapter.
+                </p>
+              </div>
+              <span id="era-chapter-pill" class="rounded-full border border-pink-500/30 bg-pink-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-pink-300">
+                CHAPTER
+              </span>
+            </div>
+
+            <div id="era-chapter-cards" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 3D INTERACTIVE HIGHLIGHT DECK (#moments) ================= -->
+        <section id="moments" class="space-y-8">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-purple-300">
+                <i data-lucide="layers" class="h-3.5 w-3.5"></i>
+                #moments · 3D Card Deck
+              </span>
+              <h2 class="font-exo text-3xl font-black tracking-tight text-white sm:text-4xl">
+                Iconic <span class="bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-300 bg-clip-text text-transparent">Moment Cards</span>
+              </h2>
+              <p class="max-w-2xl text-sm text-slate-400 sm:text-base">
+                Filter by Messi, Neymar Jr., or All Combined—then click, swipe, use buttons, or press Left/Right arrow keys.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Deck Filter Pills -->
+              <div role="group" aria-label="Filter Highlight Moments" class="flex items-center gap-1 rounded-2xl border border-white/10 bg-slate-950/80 p-1">
+                <button
+                  type="button"
+                  data-deck-filter="all"
+                  class="deck-filter-btn rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition bg-gradient-to-r from-pink-500 to-purple-600 text-white"
+                >
+                  All Combined
+                </button>
+                <button
+                  type="button"
+                  data-deck-filter="messi"
+                  class="deck-filter-btn rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition text-slate-300 hover:bg-white/10 hover:text-pink-300"
+                >
+                  Messi
+                </button>
+                <button
+                  type="button"
+                  data-deck-filter="neymar"
+                  class="deck-filter-btn rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition text-slate-300 hover:bg-white/10 hover:text-cyan-300"
+                >
+                  Neymar Jr.
+                </button>
+              </div>
+
+              <!-- Prev / Next Controls -->
+              <div class="flex items-center gap-2">
+                <button
+                  id="prev-moment-btn"
+                  type="button"
+                  aria-label="Previous Highlight Moment"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white transition hover:border-cyan-400/50 hover:bg-cyan-400/15 active:scale-95"
+                >
+                  <i data-lucide="chevron-left" class="h-5 w-5"></i>
+                </button>
+                <span id="moment-counter" class="min-w-[4.25rem] text-center font-exo text-sm font-extrabold text-slate-200">
+                  1 / 6
+                </span>
+                <button
+                  id="next-moment-btn"
+                  type="button"
+                  aria-label="Next Highlight Moment"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white transition hover:border-pink-400/50 hover:bg-pink-400/15 active:scale-95"
+                >
+                  <i data-lucide="chevron-right" class="h-5 w-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Stage -->
+          <div
+            id="deck-stage"
+            tabindex="0"
+            aria-label="Interactive Highlight Moment Card Deck"
+            class="deck-perspective relative mx-auto flex h-[390px] w-full max-w-3xl items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950/60 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 sm:h-[360px]"
+          >
+            <!-- Cards rendered by JS -->
+          </div>
+
+          <!-- Deck Dot Indicators -->
+          <div id="deck-dots" class="flex items-center justify-center gap-2.5" aria-label="Select Moment">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ================= FOOTBALL TRIVIA ARENA (#trivia) ================= -->
+        <section id="trivia" class="space-y-8">
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <i data-lucide="gamepad-2" class="h-3.5 w-3.5"></i>
+                #trivia · Interactive Quiz
+              </span>
+              <h2 class="font-exo text-3xl font-black tracking-tight text-white sm:text-4xl">
+                Football <span class="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">Trivia Arena</span>
+              </h2>
+              <p class="max-w-2xl text-sm text-slate-400 sm:text-base">
+                Choose Messi, Neymar Jr., or Mixed GOAT &amp; O Jogo Bonito questions—instant feedback and confetti await.
+              </p>
+            </div>
+
+            <!-- Trivia Mode Selector -->
+            <div role="group" aria-label="Trivia Mode Selector" class="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-slate-950/80 p-1.5">
+              <button
+                type="button"
+                data-trivia-mode="mixed"
+                class="trivia-mode-btn rounded-xl px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider transition bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow"
+              >
+                Mixed GOAT &amp; O Jogo Bonito
+              </button>
+              <button
+                type="button"
+                data-trivia-mode="messi"
+                class="trivia-mode-btn rounded-xl px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider transition text-slate-300 hover:bg-white/10 hover:text-pink-300"
+              >
+                Messi
+              </button>
+              <button
+                type="button"
+                data-trivia-mode="neymar"
+                class="trivia-mode-btn rounded-xl px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider transition text-slate-300 hover:bg-white/10 hover:text-cyan-300"
+              >
+                Neymar Jr.
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card glow-border rounded-3xl p-6 sm:p-10">
+            <!-- Top Score & Progress Bar -->
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300">
+                  <i data-lucide="sparkles" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <div id="trivia-progress-label" class="text-xs font-bold uppercase tracking-widest text-slate-400">
+                    Question 1 of 4
+                  </div>
+                  <div class="font-exo text-lg font-extrabold text-white">
+                    Score: <span id="trivia-score" class="text-amber-300">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-full sm:w-56">
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div
+                    id="trivia-progress-bar"
+                    class="h-full w-1/4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 transition-all duration-500"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Question Container -->
+            <div id="trivia-question-view" class="space-y-6">
+              <h3 id="trivia-question-text" class="font-exo text-xl font-extrabold text-white sm:text-2xl">
+                Loading question...
+              </h3>
+
+              <div id="trivia-options" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <!-- Option buttons injected via JS -->
+              </div>
+
+              <div id="trivia-feedback" class="hidden rounded-2xl border p-4 text-sm font-semibold"></div>
+
+              <div class="flex items-center justify-end pt-1">
+                <button
+                  id="trivia-next-btn"
+                  type="button"
+                  class="hidden inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-purple-500 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-slate-950 shadow-lg transition hover:scale-105 active:scale-95"
+                >
+                  <span id="trivia-next-label">Next Question</span>
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Final Summary View -->
+            <div id="trivia-summary-view" class="hidden text-center py-6 space-y-6">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-pink-500/20 via-purple-500/20 to-cyan-400/20 border border-white/15 text-amber-300">
+                <i data-lucide="trophy" class="h-8 w-8"></i>
+              </div>
+              <div class="space-y-2">
+                <h3 id="trivia-rank-title" class="font-exo text-2xl font-black text-white sm:text-4xl">
+                  GOAT &amp; Jogo Bonito Master!
+                </h3>
+                <p id="trivia-final-score-text" class="text-base text-slate-300 sm:text-lg">
+                  You scored 4 out of 4.
+                </p>
+                <p id="trivia-rank-desc" class="mx-auto max-w-xl text-sm text-slate-400">
+                  Pure #10 flair and encyclopedic knowledge across both icons.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  id="trivia-celebrate-again-btn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-2xl border border-pink-400/40 bg-pink-500/15 px-5 py-3 text-sm font-bold text-pink-200 transition hover:bg-pink-500/25"
+                >
+                  <i data-lucide="sparkles" class="h-4 w-4"></i>
+                  <span>Celebrate!</span>
+                </button>
+                <button
+                  id="trivia-restart-btn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-slate-950 shadow-lg transition hover:scale-105 active:scale-95"
+                >
+                  <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+                  <span>Play Again</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/80 py-8 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-500/15 border border-pink-500/30 font-exo text-xs font-black text-pink-300">
+            10
+          </span>
+          <span class="text-sm font-semibold text-slate-300">
+            GOAT &amp; O JOGO BONITO — Lionel Messi &amp; Neymar Jr.
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">
+          Self-contained dark glassmorphism experience · Plus Jakarta Sans &amp; Exo · Lucide &amp; Canvas Confetti.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+      (function () {
+        "use strict";
+
+        // ==================== CONFETTI ENGINE ====================
+        function fireCelebrationConfetti(intensity = "burst") {
+          if (typeof confetti !== "function") return;
+          const colors = ["#ec4899", "#a855f7", "#22d3ee", "#fbbf24", "#ffffff"];
+
+          if (intensity === "grand") {
+            confetti({ particleCount: 95, spread: 85, origin: { y: 0.6 }, colors });
+            setTimeout(() => {
+              confetti({ particleCount: 60, angle: 60, spread: 65, origin: { x: 0.1, y: 0.65 }, colors });
+              confetti({ particleCount: 60, angle: 120, spread: 65, origin: { x: 0.9, y: 0.65 }, colors });
+            }, 180);
+          } else {
+            confetti({ particleCount: 70, spread: 72, origin: { y: 0.65 }, colors });
+          }
+        }
+
+        // ==================== HERO SPOTLIGHT DATA ====================
+        const SPOTLIGHT_MODES = {
+          messi: {
+            badgePrimary: "ARGENTINA · #10 GOAT",
+            badgeSecondary: "8X BALLON D'OR · WORLD CHAMPION",
+            headlineTop: "LIONEL MESSI",
+            headlineGrad: "THE GOAT ERA",
+            bio: "Two decades of surgical left-footed precision, record-shattering goals, and crowning glory from Barcelona and Paris to Miami and Lusail.",
+            kpis: [
+              { label: "Ballon d'Or", value: "8", accent: "text-amber-300" },
+              { label: "Career Goals", value: "850+", accent: "text-pink-400" },
+              { label: "Senior Trophies", value: "46", accent: "text-cyan-300" },
+              { label: "World Cup", value: "2022", accent: "text-purple-300" },
+            ],
+            emblemCode: "10",
+            emblemSub: "LA PULGA · GOAT",
+            cardTag: "WORLD CUP CROWN",
+            cardYear: "2022 · LUSAIL",
+            cardTitle: "Crowned Champion on Football's Biggest Stage",
+            cardCopy: "Scored seven goals at Qatar 2022—including a brace in the final—and claimed his second World Cup Golden Ball.",
+            cardMetaLabel: "SIGNATURE EDGE",
+            cardMetaVal: "Vision, Dribbling & Left Foot",
+          },
+          neymar: {
+            badgePrimary: "BRAZIL · O JOGO BONITO",
+            badgeSecondary: "80 GOALS IN 130 CAPS · OLYMPIC GOLD",
+            headlineTop: "NEYMAR JR.",
+            headlineGrad: "O JOGO BONITO",
+            bio: "Electric samba flair, rainbow flicks, and fearless creativity from Santos FC and Barcelona to Paris and Brazil—Brazil's all-time top scorer with 80 international goals in 130 appearances.",
+            kpis: [
+              { label: "Brazil Goals", value: "80", accent: "text-cyan-300" },
+              { label: "Brazil Caps", value: "130", accent: "text-pink-400" },
+              { label: "Libertadores", value: "2011", accent: "text-amber-300" },
+              { label: "Olympic Gold", value: "RIO 2016", accent: "text-purple-300" },
+            ],
+            emblemCode: "NJ10",
+            emblemSub: "O JOGO BONITO",
+            cardTag: "SELEÇÃO & SANTOS ICON",
+            cardYear: "RIO 2016 · GOLD",
+            cardTitle: "80 International Goals & Maracanã Olympic Gold",
+            cardCopy: "Brazil's all-time leading scorer (80 goals in 130 appearances), 2011 Copa Libertadores hero with Santos FC, 2015 Champions League winner, and Rio 2016 Olympic gold medalist.",
+            cardMetaLabel: "SIGNATURE EDGE",
+            cardMetaVal: "Flair, Playmaking & Big-Game Strikes",
+          },
+          msn: {
+            badgePrimary: "FC BARCELONA · 2014–2017",
+            badgeSecondary: "MSN TRIO · 364 COMBINED GOALS",
+            headlineTop: "MESSI & NEYMAR JR.",
+            headlineGrad: "THE MSN ERA",
+            bio: "Telepathic one-twos, blistering counterattacks, and pure attacking artistry when Lionel Messi and Neymar Jr. lit up Europe together.",
+            kpis: [
+              { label: "MSN Era Goals", value: "364", accent: "text-pink-400" },
+              { label: "2014–15 Season", value: "122", accent: "text-amber-300" },
+              { label: "UCL Crown", value: "2015", accent: "text-cyan-300" },
+              { label: "Combined Trophies", value: "75+", accent: "text-purple-300" },
+            ],
+            emblemCode: "MSN",
+            emblemSub: "10 + 11 · MAGIC",
+            cardTag: "BERLIN TREBLE NIGHT",
+            cardYear: "2015 · CHAMPIONS",
+            cardTitle: "Unstoppable Chemistry on Europe's Summit",
+            cardCopy: "Combined for 122 goals in 2014–15 alone, sweeping La Liga, Copa del Rey, and the UEFA Champions League with dazzling flair.",
+            cardMetaLabel: "SIGNATURE EDGE",
+            cardMetaVal: "Telepathy & Attacking Freedom",
+          },
+        };
+
+        let currentSpotlight = "messi";
+
+        function renderSpotlight(modeKey) {
+          const mode = SPOTLIGHT_MODES[modeKey] || SPOTLIGHT_MODES.messi;
+          currentSpotlight = modeKey;
+
+          // Update navbar switcher active state
+          document.querySelectorAll(".spotlight-btn").forEach((btn) => {
+            const active = btn.dataset.spotlight === modeKey;
+            btn.setAttribute("aria-pressed", String(active));
+            if (active) {
+              btn.className =
+                "spotlight-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:px-3 sm:text-xs bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow";
+            } else {
+              btn.className =
+                "spotlight-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition sm:px-3 sm:text-xs text-slate-300 hover:bg-white/10 hover:text-cyan-300";
+            }
+          });
+
+          document.getElementById("hero-badge-primary").innerHTML =
+            `<span class="h-2 w-2 rounded-full bg-pink-400 animate-pulse"></span>${mode.badgePrimary}`;
+          document.getElementById("hero-badge-secondary").innerHTML =
+            `<i data-lucide="award" class="h-3.5 w-3.5"></i>${mode.badgeSecondary}`;
+          document.getElementById("hero-headline").innerHTML =
+            `${mode.headlineTop}<span class="block bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-300 bg-clip-text text-transparent">${mode.headlineGrad}</span>`;
+          document.getElementById("hero-bio").textContent = mode.bio;
+
+          document.getElementById("hero-kpis").innerHTML = mode.kpis
+            .map(
+              (k) => `
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-3.5">
+                <div class="font-exo text-xl font-black ${k.accent} sm:text-2xl">${k.value}</div>
+                <div class="mt-0.5 text-xs font-semibold text-slate-400">${k.label}</div>
+              </div>
+            `
+            )
+            .join("");
+
+          document.getElementById("hero-emblem-code").textContent = mode.emblemCode;
+          document.getElementById("hero-emblem-sub").textContent = mode.emblemSub;
+          document.getElementById("hero-card-tag").textContent = mode.cardTag;
+          document.getElementById("hero-card-year").textContent = mode.cardYear;
+          document.getElementById("hero-card-title").textContent = mode.cardTitle;
+          document.getElementById("hero-card-copy").textContent = mode.cardCopy;
+          document.getElementById("hero-card-meta-label").textContent = mode.cardMetaLabel;
+          document.getElementById("hero-card-meta-val").textContent = mode.cardMetaVal;
+
+          if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+          }
+        }
+
+        // ==================== CAREER ERA & STATS DATA (#stats) ====================
+        const CAREER_STATS = {
+          messi: {
+            defaultEra: "barcelona",
+            eras: {
+              barcelona: {
+                label: "Barcelona",
+                pill: "FC BARCELONA · 2004–2021",
+                title: "Barcelona Era Milestones",
+                subtitle: "Club-record scoring, four Champions League titles, and historic treble runs.",
+                metrics: [
+                  { label: "Era Goals", value: 672, suffix: "", accent: "text-pink-400", icon: "target" },
+                  { label: "Era Assists", value: 303, suffix: "", accent: "text-cyan-300", icon: "git-branch" },
+                  { label: "Major Honors", value: 35, suffix: "", accent: "text-amber-300", icon: "trophy" },
+                  { label: "91-Goal Peak", value: 91, suffix: "", accent: "text-purple-300", icon: "flame" },
+                ],
+                cards: [
+                  {
+                    period: "2008–2012",
+                    title: "Tiki-Taka Dynasty & 91-Goal Year",
+                    detail: "Won three Champions League crowns in five seasons and set the single-year goal record in 2012.",
+                    badge: "CLUB ICON",
+                  },
+                  {
+                    period: "2014–2017",
+                    title: "Treble & MSN Dominance",
+                    detail: "Captured the 2015 treble and dismantled defenses alongside Neymar Jr. and Luis Suárez.",
+                    badge: "TREBLE KING",
+                  },
+                ],
+              },
+              psg_miami: {
+                label: "PSG / Inter Miami",
+                pill: "PARIS & MIAMI · 2021–PRESENT",
+                title: "PSG & Inter Miami Chapter",
+                subtitle: "French league titles in Paris followed by instant trophy impact in South Florida.",
+                metrics: [
+                  { label: "Era Goals", value: 70, suffix: "+", accent: "text-cyan-300", icon: "target" },
+                  { label: "Era Assists", value: 45, suffix: "+", accent: "text-pink-400", icon: "git-branch" },
+                  { label: "Major Honors", value: 4, suffix: "", accent: "text-amber-300", icon: "trophy" },
+                  { label: "8th Ballon d'Or", value: 2023, suffix: "", accent: "text-purple-300", icon: "award" },
+                ],
+                cards: [
+                  {
+                    period: "2021–2023",
+                    title: "Back-to-Back Ligue 1 Titles",
+                    detail: "Added two French top-flight championships while topping Ligue 1 assist charts.",
+                    badge: "LIGUE 1",
+                  },
+                  {
+                    period: "2023–Present",
+                    title: "Inter Miami Leagues Cup & Supporters' Shield",
+                    detail: "Transformed Inter Miami with game-winning free kicks, silverware, and historic MVP recognition.",
+                    badge: "MIAMI ERA",
+                  },
+                ],
+              },
+              argentina: {
+                label: "Argentina",
+                pill: "ALBICELESTE · SENIOR NATIONAL TEAM",
+                title: "Argentina International Chapter",
+                subtitle: "Copa America triumphs, Finalissima glory, and the 2022 FIFA World Cup.",
+                metrics: [
+                  { label: "Int'l Goals", value: 112, suffix: "+", accent: "text-amber-300", icon: "globe" },
+                  { label: "Int'l Assists", value: 58, suffix: "+", accent: "text-cyan-300", icon: "git-branch" },
+                  { label: "Major Honors", value: 4, suffix: "", accent: "text-pink-400", icon: "crown" },
+                  { label: "World Cup Goals", value: 13, suffix: "", accent: "text-purple-300", icon: "award" },
+                ],
+                cards: [
+                  {
+                    period: "2021 & 2024",
+                    title: "Back-to-Back Copa América Crowns",
+                    detail: "Ended a 28-year wait at the Maracanã in 2021 and defended the crown in 2024.",
+                    badge: "SOUTH AMERICA",
+                  },
+                  {
+                    period: "Dec 18, 2022",
+                    title: "World Cup Champion at Lusail",
+                    detail: "Captained Argentina to a third star in an unforgettable World Cup Final.",
+                    badge: "WORLD CUP",
+                  },
+                ],
+              },
+            },
+          },
+          neymar: {
+            defaultEra: "santos",
+            eras: {
+              santos: {
+                label: "Santos Roots",
+                pill: "SANTOS FC · 2009–2013",
+                title: "Santos Roots & Libertadores Magic",
+                subtitle: "Vila Belmiro flair, Puskás Award brilliance, and South America's club crown.",
+                metrics: [
+                  { label: "Santos Goals", value: 136, suffix: "", accent: "text-cyan-300", icon: "target" },
+                  { label: "Santos Assists", value: 64, suffix: "", accent: "text-pink-400", icon: "git-branch" },
+                  { label: "Major Honors", value: 6, suffix: "", accent: "text-amber-300", icon: "trophy" },
+                  { label: "Libertadores", value: 2011, suffix: "", accent: "text-purple-300", icon: "sparkles" },
+                ],
+                cards: [
+                  {
+                    period: "2011",
+                    title: "Copa Libertadores Champion",
+                    detail: "Starred as Santos FC lifted its first Copa Libertadores since Pelé's era.",
+                    badge: "LIBERTADORES",
+                  },
+                  {
+                    period: "2011",
+                    title: "FIFA Puskás Award Winner",
+                    detail: "Dazzled the world with an acrobatic solo goal that captured the Puskás Award.",
+                    badge: "JOGO BONITO",
+                  },
+                ],
+              },
+              barca_msn: {
+                label: "Barça & MSN",
+                pill: "FC BARCELONA · 2013–2017",
+                title: "Barça & MSN Partnership",
+                subtitle: "Continental treble glory and exhilarating link-up play with Messi and Suárez.",
+                metrics: [
+                  { label: "Barça Goals", value: 105, suffix: "", accent: "text-pink-400", icon: "target" },
+                  { label: "Barça Assists", value: 76, suffix: "", accent: "text-cyan-300", icon: "git-branch" },
+                  { label: "Major Honors", value: 8, suffix: "", accent: "text-amber-300", icon: "trophy" },
+                  { label: "UCL Winner", value: 2015, suffix: "", accent: "text-purple-300", icon: "award" },
+                ],
+                cards: [
+                  {
+                    period: "2014–15",
+                    title: "Champions League & Treble",
+                    detail: "Scored in the 2015 Champions League Final to seal Barcelona's treble.",
+                    badge: "UCL CHAMPION",
+                  },
+                  {
+                    period: "2017",
+                    title: "Historic Comeback Night",
+                    detail: "Delivered a masterclass of free kicks, assists, and late drama at Camp Nou.",
+                    badge: "MSN ERA",
+                  },
+                ],
+              },
+              paris_selecao: {
+                label: "Paris & Seleção",
+                pill: "BRAZIL (80G / 130 CAPS) & PARIS",
+                title: "Paris & Seleção Milestones",
+                subtitle: "Brazil's all-time top scorer (80 goals in 130 caps), Rio 2016 gold, and French titles.",
+                metrics: [
+                  { label: "Brazil Goals", value: 80, suffix: "", accent: "text-cyan-300", icon: "globe" },
+                  { label: "Brazil Caps", value: 130, suffix: "", accent: "text-pink-400", icon: "users" },
+                  { label: "Olympic Gold", value: 2016, suffix: "", accent: "text-amber-300", icon: "award" },
+                  { label: "PSG Goals", value: 118, suffix: "", accent: "text-purple-300", icon: "flame" },
+                ],
+                cards: [
+                  {
+                    period: "August 2016",
+                    title: "Rio 2016 Olympic Gold Medalist",
+                    detail: "Scored the opening free kick and converted the winning penalty at the Maracanã.",
+                    badge: "OLYMPIC GOLD",
+                  },
+                  {
+                    period: "Seleção Record",
+                    title: "Brazil's All-Time Top Scorer",
+                    detail: "Reached 80 international goals in 130 appearances for Brazil alongside domestic league crowns in Paris.",
+                    badge: "80 GOALS · 130 CAPS",
+                  },
+                ],
+              },
+            },
+          },
+        };
+
+        let activeStatsPlayer = "messi";
+        let activeEraKey = "barcelona";
+        const statAnimFrames = [];
+
+        function animateMetricNumber(el, target, suffix = "", duration = 650) {
+          const start = performance.now();
+          function frame(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(eased * target).toLocaleString() + suffix;
+            if (p < 1) statAnimFrames.push(requestAnimationFrame(frame));
+          }
+          statAnimFrames.push(requestAnimationFrame(frame));
+        }
+
+        function renderStatsSection(playerKey, eraKey) {
+          while (statAnimFrames.length > 0) cancelAnimationFrame(statAnimFrames.pop());
+
+          const playerObj = CAREER_STATS[playerKey] || CAREER_STATS.messi;
+          activeStatsPlayer = playerKey;
+          const resolvedEraKey = playerObj.eras[eraKey] ? eraKey : playerObj.defaultEra;
+          activeEraKey = resolvedEraKey;
+          const eraObj = playerObj.eras[resolvedEraKey];
+
+          // Update player selector tabs
+          document.querySelectorAll(".stats-player-tab").forEach((tab) => {
+            const selected = tab.dataset.statsPlayer === playerKey;
+            tab.setAttribute("aria-selected", String(selected));
+            if (selected) {
+              tab.className =
+                "stats-player-tab inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/25";
+            } else {
+              tab.className =
+                "stats-player-tab inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider transition sm:text-sm text-slate-300 hover:bg-white/10 hover:text-cyan-300";
+            }
+          });
+
+          // Render era filter buttons
+          const filterBar = document.getElementById("era-filter-bar");
+          filterBar.innerHTML = Object.entries(playerObj.eras)
+            .map(([key, info]) => {
+              const active = key === resolvedEraKey;
+              return `
+                <button
+                  type="button"
+                  data-era-filter="${key}"
+                  class="era-filter-btn rounded-xl px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition border ${
+                    active
+                      ? "border-cyan-400/60 bg-cyan-400/15 text-cyan-200"
+                      : "border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/25 hover:text-white"
+                  }"
+                >
+                  ${info.label}
+                </button>
+              `;
+            })
+            .join("");
+
+          filterBar.querySelectorAll(".era-filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              renderStatsSection(activeStatsPlayer, btn.dataset.eraFilter);
+            });
+          });
+
+          // Render 4 animated stat cards
+          const statsGrid = document.getElementById("era-stats-grid");
+          statsGrid.innerHTML = eraObj.metrics
+            .map(
+              (m, idx) => `
+              <div class="glass-card rounded-2xl border border-white/10 p-5 transition hover:-translate-y-1 hover:border-white/25">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${m.label}</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 ${m.accent}">
+                    <i data-lucide="${m.icon}" class="h-4 w-4"></i>
+                  </span>
+                </div>
+                <div id="era-metric-${idx}" class="mt-3 font-exo text-3xl font-black ${m.accent} sm:text-4xl">
+                  0${m.suffix}
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          eraObj.metrics.forEach((m, idx) => {
+            const el = document.getElementById(`era-metric-${idx}`);
+            if (el) animateMetricNumber(el, m.value, m.suffix, 650);
+          });
+
+          // Render chapter header & cards
+          document.getElementById("era-chapter-title").textContent = eraObj.title;
+          document.getElementById("era-chapter-subtitle").textContent = eraObj.subtitle;
+          document.getElementById("era-chapter-pill").textContent = eraObj.pill;
+
+          document.getElementById("era-chapter-cards").innerHTML = eraObj.cards
+            .map(
+              (c) => `
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5 transition hover:border-white/20">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-exo text-sm font-black text-white">${c.period}</span>
+                  <span class="rounded-full border border-purple-400/30 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-purple-200">
+                    ${c.badge}
+                  </span>
+                </div>
+                <h4 class="mt-2 font-exo text-lg font-extrabold text-slate-100">${c.title}</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-400">${c.detail}</p>
+              </div>
+            `
+            )
+            .join("");
+
+          if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+          }
+        }
+
+        // ==================== 3D MOMENT DECK (#moments) ====================
+        const ALL_MOMENTS = [
+          {
+            player: "messi",
+            playerLabel: "LIONEL MESSI",
+            year: "2009",
+            badge: "ROME HEADER",
+            title: "Looping Header Over Van der Sar",
+            location: "Stadio Olimpico · Champions League Final",
+            description: "Leaping inside the box to guide a poised header past Edwin van der Sar and seal Barcelona's treble.",
+            gradient: "from-pink-500/25 via-purple-600/20 to-slate-950",
+            accentText: "text-pink-300",
+            borderAccent: "border-pink-500/35",
+          },
+          {
+            player: "messi",
+            playerLabel: "LIONEL MESSI",
+            year: "2022",
+            badge: "WORLD CHAMPION",
+            title: "Lusail Final Brace & Glory",
+            location: "Lusail Stadium · FIFA World Cup Final",
+            description: "Striking twice in a classic final and lifting the World Cup trophy to complete football's ultimate dream.",
+            gradient: "from-amber-400/25 via-pink-500/20 to-slate-950",
+            accentText: "text-amber-300",
+            borderAccent: "border-amber-400/35",
+          },
+          {
+            player: "messi",
+            playerLabel: "LIONEL MESSI",
+            year: "2019",
+            badge: "FREE-KICK LASER",
+            title: "Top-Corner Strike vs. Liverpool",
+            location: "Camp Nou · Champions League Semifinal",
+            description: "Bending a left-footed free kick into the upper corner from distance for his 600th senior career goal.",
+            gradient: "from-purple-500/25 via-indigo-600/20 to-slate-950",
+            accentText: "text-purple-300",
+            borderAccent: "border-purple-500/35",
+          },
+          {
+            player: "neymar",
+            playerLabel: "NEYMAR JR.",
+            year: "2011",
+            badge: "LIBERTADORES & PUSKÁS",
+            title: "Santos FC Crown & Solo Brilliance",
+            location: "South America · Copa Libertadores",
+            description: "Igniting Santos FC to the 2011 Copa Libertadores title with fearless dribbling and acrobatic finishing.",
+            gradient: "from-cyan-400/25 via-sky-600/20 to-slate-950",
+            accentText: "text-cyan-300",
+            borderAccent: "border-cyan-400/35",
+          },
+          {
+            player: "neymar",
+            playerLabel: "NEYMAR JR.",
+            year: "2016",
+            badge: "RIO GOLD",
+            title: "Olympic Gold Medal at the Maracanã",
+            location: "Rio de Janeiro · Summer Olympics Final",
+            description: "Curling an opening free kick and burying the decisive shootout penalty to deliver Brazil's first men's Olympic gold.",
+            gradient: "from-emerald-400/20 via-cyan-500/20 to-slate-950",
+            accentText: "text-cyan-300",
+            borderAccent: "border-cyan-400/35",
+          },
+          {
+            player: "neymar",
+            playerLabel: "NEYMAR JR.",
+            year: "SELEÇÃO #10",
+            badge: "80 GOALS · 130 CAPS",
+            title: "Brazil's All-Time Leading Scorer",
+            location: "International Stage · Seleção",
+            description: "Reaching 80 goals in 130 appearances for Brazil with electric counterattacks, assists, and big-stage flair.",
+            gradient: "from-pink-500/25 via-cyan-400/20 to-slate-950",
+            accentText: "text-pink-300",
+            borderAccent: "border-pink-500/35",
+          },
+        ];
+
+        let deckFilter = "all";
+        let deckIndex = 0;
+        let deckTouchX = 0;
+
+        function getFilteredMoments() {
+          if (deckFilter === "all") return ALL_MOMENTS;
+          return ALL_MOMENTS.filter((m) => m.player === deckFilter);
+        }
+
+        function getCircularDelta(idx, active, len) {
+          let d = idx - active;
+          const half = Math.floor(len / 2);
+          if (d > half) d -= len;
+          if (d < -half) d += len;
+          return d;
+        }
+
+        function renderMomentDeck() {
+          const list = getFilteredMoments();
+          if (deckIndex >= list.length) deckIndex = 0;
+
+          const stage = document.getElementById("deck-stage");
+          const dots = document.getElementById("deck-dots");
+          const counter = document.getElementById("moment-counter");
+
+          // Update filter button styles
+          document.querySelectorAll(".deck-filter-btn").forEach((btn) => {
+            const active = btn.dataset.deckFilter === deckFilter;
+            if (active) {
+              btn.className =
+                "deck-filter-btn rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition bg-gradient-to-r from-pink-500 to-purple-600 text-white";
+            } else {
+              btn.className =
+                "deck-filter-btn rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition text-slate-300 hover:bg-white/10 hover:text-cyan-300";
+            }
+          });
+
+          counter.textContent = `${deckIndex + 1} / ${list.length}`;
+
+          stage.innerHTML = list
+            .map((m, idx) => {
+              const delta = getCircularDelta(idx, deckIndex, list.length);
+              let transform = "";
+              let opacity = "0";
+              let zIndex = "1";
+              let cursorClass = "pointer-events-none";
+
+              if (delta === 0) {
+                transform = "translate3d(0px, 0px, 60px) rotateY(0deg) scale(1)";
+                opacity = "1";
+                zIndex = "30";
+                cursorClass = "cursor-pointer";
+              } else if (delta === -1) {
+                transform = "translate3d(-55%, 10px, -90px) rotateY(15deg) scale(0.84)";
+                opacity = "0.52";
+                zIndex = "20";
+                cursorClass = "cursor-pointer";
+              } else if (delta === 1) {
+                transform = "translate3d(55%, 10px, -90px) rotateY(-15deg) scale(0.84)";
+                opacity = "0.52";
+                zIndex = "20";
+                cursorClass = "cursor-pointer";
+              } else {
+                const dir = delta < 0 ? -1 : 1;
+                transform = `translate3d(${dir * 95}%, 20px, -220px) rotateY(${dir * -24}deg) scale(0.72)`;
+                opacity = "0";
+                zIndex = "10";
+              }
+
+              return `
+                <article
+                  data-deck-idx="${idx}"
+                  style="transform: ${transform}; opacity: ${opacity}; z-index: ${zIndex};"
+                  class="deck-card glass-card-bright ${cursorClass} absolute w-full max-w-xl rounded-3xl border ${m.borderAccent} bg-gradient-to-br ${m.gradient} p-6 sm:p-8 shadow-2xl"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full border border-white/15 bg-slate-950/75 px-3 py-1 text-xs font-extrabold uppercase tracking-widest ${m.accentText}">
+                      ${m.playerLabel} · ${m.badge}
+                    </span>
+                    <span class="font-exo text-sm font-black text-slate-300">${m.year}</span>
+                  </div>
+                  <h3 class="mt-4 font-exo text-2xl font-black text-white sm:text-3xl">${m.title}</h3>
+                  <div class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                    <i data-lucide="map-pin" class="h-3.5 w-3.5 ${m.accentText}"></i>
+                    <span>${m.location}</span>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-slate-200/90 sm:text-base">${m.description}</p>
+                  <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-3.5 text-xs text-slate-400">
+                    <span>Card ${idx + 1} of ${list.length}</span>
+                    <span class="font-semibold ${m.accentText}">${delta === 0 ? "Click card for next →" : "Click to focus"}</span>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          dots.innerHTML = list
+            .map((_, idx) => {
+              const active = idx === deckIndex;
+              return `
+                <button
+                  type="button"
+                  data-dot-idx="${idx}"
+                  aria-label="Select moment ${idx + 1}"
+                  class="h-2.5 rounded-full transition-all duration-300 ${
+                    active ? "w-8 bg-gradient-to-r from-pink-400 to-cyan-300" : "w-2.5 bg-white/20 hover:bg-white/40"
+                  }"
+                ></button>
+              `;
+            })
+            .join("");
+
+          stage.querySelectorAll("[data-deck-idx]").forEach((card) => {
+            card.addEventListener("click", () => {
+              const idx = Number(card.getAttribute("data-deck-idx"));
+              if (idx === deckIndex) stepDeck(1);
+              else {
+                deckIndex = idx;
+                renderMomentDeck();
+              }
+            });
+          });
+
+          dots.querySelectorAll("[data-dot-idx]").forEach((dot) => {
+            dot.addEventListener("click", () => {
+              deckIndex = Number(dot.getAttribute("data-dot-idx"));
+              renderMomentDeck();
+            });
+          });
+
+          if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+          }
+        }
+
+        function stepDeck(dir) {
+          const list = getFilteredMoments();
+          if (list.length === 0) return;
+          deckIndex = (deckIndex + dir + list.length) % list.length;
+          renderMomentDeck();
+        }
+
+        // ==================== FOOTBALL TRIVIA ARENA (#trivia) ====================
+        const TRIVIA_BANK = {
+          messi: [
+            {
+              question: "How many Ballon d'Or trophies has Lionel Messi won?",
+              options: ["6", "7", "8", "9"],
+              correct: 2,
+              note: "Messi won a record 8th Ballon d'Or in 2023.",
+            },
+            {
+              question: "How many goals did Messi score in the 2012 calendar year?",
+              options: ["82", "86", "91", "95"],
+              correct: 2,
+              note: "He scored 91 goals across club and international matches in 2012.",
+            },
+            {
+              question: "At which venue did Argentina win the 2022 FIFA World Cup Final?",
+              options: ["Lusail Stadium", "Maracanã", "Wembley", "Camp Nou"],
+              correct: 0,
+              note: "Argentina defeated France on penalties at Lusail Stadium.",
+            },
+          ],
+          neymar: [
+            {
+              question: "What is Neymar Jr.'s international tally for Brazil across 130 appearances?",
+              options: ["62 goals", "77 goals", "80 goals", "88 goals"],
+              correct: 2,
+              note: "Neymar Jr. sits atop Brazil's all-time scoring chart with 80 goals in 130 appearances.",
+            },
+            {
+              question: "Which club did Neymar Jr. help win the 2011 Copa Libertadores?",
+              options: ["Flamengo", "Santos FC", "São Paulo", "Palmeiras"],
+              correct: 1,
+              note: "Neymar Jr. lifted the 2011 Copa Libertadores with Santos FC.",
+            },
+            {
+              question: "In which host city did Neymar Jr. win Olympic gold with Brazil?",
+              options: ["London 2012", "Rio 2016", "Tokyo 2020", "Paris 2024"],
+              correct: 1,
+              note: "Neymar Jr. and Brazil captured Olympic gold at Rio 2016.",
+            },
+          ],
+          mixed: [
+            {
+              question: "Which club did both Lionel Messi and Neymar Jr. represent together in the MSN era?",
+              options: ["Paris Saint-Germain", "FC Barcelona", "Inter Miami", "Santos FC"],
+              correct: 1,
+              note: "Messi and Neymar Jr. starred alongside Luis Suárez at FC Barcelona (2014–2017).",
+            },
+            {
+              question: "How many international goals has Neymar Jr. scored for Brazil in 130 appearances?",
+              options: ["70", "75", "80", "85"],
+              correct: 2,
+              note: "Neymar Jr. leads Brazil's all-time scorers with 80 goals in 130 appearances.",
+            },
+            {
+              question: "Both Messi and Neymar Jr. won the UEFA Champions League in which year?",
+              options: ["2011", "2015", "2019", "2022"],
+              correct: 1,
+              note: "Both won the UEFA Champions League with Barcelona in 2015.",
+            },
+            {
+              question: "Which trophy did Neymar Jr. win with Santos FC in 2011 and Messi win in 2022?",
+              options: ["Libertadores & World Cup", "Copa América & Euros", "Gold Cup & Club World Cup", "FA Cup & Serie A"],
+              correct: 0,
+              note: "Neymar Jr. won the 2011 Copa Libertadores with Santos FC; Messi won the 2022 World Cup.",
+            },
+          ],
+        };
+
+        let triviaMode = "mixed";
+        let triviaIdx = 0;
+        let triviaScore = 0;
+        let triviaAnswered = false;
+
+        function getActiveTriviaList() {
+          return TRIVIA_BANK[triviaMode] || TRIVIA_BANK.mixed;
+        }
+
+        function renderTrivia() {
+          const list = getActiveTriviaList();
+          const qView = document.getElementById

@@ -1,0 +1,119 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #030712;
+}
+/* Animated Mesh Gradient Background */
+.bg-mesh {
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(236, 72, 153, 0.25) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(14, 165, 233, 0.25) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(168, 85, 247, 0.2) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, #030712 0%, #0b0f19 100%);
+}
+/* Custom glowing card border */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6, #eab308);
+  border-radius: 1.5rem;
+  z-index: -1;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+.glow-border:hover::before {
+  opacity: 0.8;
+}
+/* Glassmorphism card style */
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* Pulse animations */
+@keyframes neonPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(236, 72, 153, 0.9));
+  }
+}
+.neon-glow {
+  animation: neonPulse 3s infinite ease-in-out;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+.exo-test {
+  font-family: "Exo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+h2,
+p {
+  margin: 10px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
+
+#black-tshirt {
+  color: white;
+}
+#white-tshirt {
+  color: white;
+}
